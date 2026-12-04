@@ -1,0 +1,62 @@
+FUP2.0 - TODO-BACKUP
+Stand: 26.11.2026
+Von Michael bestaetigte To-do-Zusammenfassung
+============================================================
+
+1. AKTUELLE AUFGABEN UND FEHLERBEHEBUNGEN
+------------------------------------------------------------
+1  JUSTNUM: Auswahlrahmen funktioniert nicht; untersuchen und korrigieren. OFFEN.
+2  JUSTEXPORT: CSV-Spalte GROB_IDENTNUMMER ergaenzen; Herkunft und Zuordnung klaeren. GEPLANT.
+3  BOHRNUMADD V1.9 TEST: Historischen POS-Zaehler nach DWG-Neustart pruefen. TEST OFFEN.
+4  BOHRNUMADD V1.9 TEST: Manuellen Nummernzaehler-Reset testen. TEST OFFEN.
+5  BOHRNUMADD V1.9 TEST: Performance mit mehreren Tausend Bohrpunkten testen. TEST OFFEN.
+6  BOHRNUMADD V1.9 TEST: Revisionshistorie auf unveraendertes Verhalten pruefen. TEST OFFEN.
+   Hinweis: V1.9 funktioniert im ersten Praxistest, ist NICHT FREIGEGEBEN.
+
+2. KOMPATIBILITAET UND TECHNISCHE VERBESSERUNGEN
+------------------------------------------------------------
+7  FP-/FP_-Bloecke: Kompatibilitaet der 24 dokumentierten LISP-Pruefkandidaten untersuchen. OFFEN.
+8  WKS/BKS: Auswahlrahmen bei verschobenem Koordinatensystem pruefen und ggf. korrigieren. OFFEN.
+9  FPVIEW: Halbautomatische Mechanical-Viewport-Erzeugung und Zuordnung neuer Skalierbereiche. ENTWICKLUNG.
+10 FPLAYOUTSYNC: Ausgewaehlte Schriftkopfdaten nach Whitelist-Prinzip synchronisieren. GEPLANT.
+
+3. GEPLANTE FUNKTIONSERWEITERUNGEN
+------------------------------------------------------------
+11 JUSTEXPORT: Excel-Spalte fuer prozentuale Mengenzuschlaege / aufzulegende Stueckzahlen. IDEE.
+12 JUSTEXPORT: Ausfuellbare Felder fuer Moertelmengen bei M8-Duebeln. IDEE.
+13 STATIONSYNC: Optionale Umbenennung zugehoeriger FP-Bloecke anhand Stationsbezeichnung. IDEE.
+14 Stationsgewichte: Zentrale DWG-Gewichtsverwaltung, Excel-Import/-Export, Gesamtgewicht. SPAETER.
+15 FPVK: Bandstuetzen abhaengig von Bandbreite aus Originalgeometrie erzeugen. SPAETER.
+16 NXCLEAN: Doppelte NX-Linien und Kreisboegen vor FPFLAT bereinigen. GEPLANT.
+
+4. ABSCHLIESSENDE QUALITAETSKONTROLLE
+------------------------------------------------------------
+FUNDAMENTPLANCHECK: GEPLANT / GANZ ZUM SCHLUSS.
+Rein lesende Pruefung von Bohrpunkten/POS, POS-Lesbarkeit und Kollisionen,
+Stationszuordnungen/-gewichten, Revisionsbereichen, Justiereinrichtungen,
+Layouts, Schriftkoepfen, Blattnummern, Viewport-Massstaeben/Sperrstatus,
+Tabellen und Ausgabevoraussetzungen. POSCHECK ist ein Teilmodul.
+
+5. ORGANISATION UND DOKUMENTATION
+------------------------------------------------------------
+17 Zentrale revisionssichere LISP-Ablage: PRODUKTIV / TEST / BACKUP. GEPLANT.
+18 Ausfuehrliche FUP2.0-Word-Anleitung mit Workflows, Beispielen und Fehlerbehebung. GEPLANT.
+19 Verpflichtende manuelle Nachkontrolle dynamischer Justiertypen bei
+   Bestandspflege alter Fundamentplaene dokumentieren. DOKUMENTATION.
+
+6. BESTAETIGTE PRIORITAETEN
+------------------------------------------------------------
+1  JUSTNUM-Auswahlrahmen reparieren.
+2  JUSTEXPORT um GROB_IDENTNUMMER erweitern.
+3  BOHRNUMADD V1.9 vollstaendig testen und freigeben.
+4  FP-/FP_-Blockkompatibilitaet pruefen.
+5  FPVIEW weiterentwickeln.
+6  Weitere Komfortfunktionen und Verbesserungen.
+7  FUNDAMENTPLANCHECK zum Schluss entwickeln.
+
+GRUNDSATZ
+------------------------------------------------------------
+Freigegebene Produktivversionen bleiben unveraendert.
+Neue Funktionen separat als TEST-Version entwickeln und in Sicherungskopien testen.
+Uebernahme in den stabilen FUP2.0-Master erst nach erfolgreichem
+AutoCAD-Praxistest und ausdruecklicher Freigabe durch Michael.

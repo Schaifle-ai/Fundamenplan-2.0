@@ -1,0 +1,271 @@
+{
+  "project": "FUP2.0",
+  "backup_version": "1.0",
+  "created_on": "2026-11-26",
+  "language": "de-DE",
+  "kind": "externes Projektwissensbackup",
+  "limitations": "Keine native Speicherexportdatei, kein LISP-Quellcode; Versionsstände vor produktiven Änderungen prüfen.",
+  "sections": [
+    {
+      "heading": "1. Zweck und Wiederherstellung",
+      "entries": [
+        {
+          "topic": "Sicherungszweck",
+          "detail": "Externe Wissenssicherung des FUP2.0-Projektstands aus den verfügbaren gespeicherten Festlegungen und dem jüngsten Gesprächskontext. Keine Kopie des internen Erinnerungsspeichers und kein Ersatz für LISP-Quelldateien, DWG-Vorlagen oder vollständige Chatprotokolle."
+        },
+        {
+          "topic": "Wiederaufnahme",
+          "detail": "DOCX zum Lesen und JSON als strukturierte Referenz in einem neuen Copilot-Chat hochladen. Anweisung: „Nutze diese Wissenssicherung als Projektkontext; trenne Freigaben von Tests und prüfe unklare Versionsstände vor Änderungen.“"
+        },
+        {
+          "topic": "Verbindlichkeit",
+          "detail": "Ein als STABIL/FREIGEGEBEN dokumentierter Stand darf nur nach explizitem AutoCAD-Praxistest und Freigabe ersetzt werden. Bei abweichenden Angaben gilt die jüngste ausdrücklich bestätigte Freigabe; Konflikte werden gekennzeichnet, nicht stillschweigend aufgelöst."
+        }
+      ]
+    },
+    {
+      "heading": "2. Projektgrundlagen und Regeln",
+      "entries": [
+        {
+          "topic": "Umgebung",
+          "detail": "AutoCAD Mechanical 2025; AutoLISP-gestützter Fundamentplan-2.0-Workflow mit zentraler synchronisierter OneDrive-/SharePoint-Ablage. Sechs Hauptstarter: BOHRTABELLE, FPSTUECKLISTE, FPVORLAGE, FPZEICHNUNG, FPAUFBEREITEN, FPALT."
+        },
+        {
+          "topic": "Sicherheit",
+          "detail": "Produktive, erfolgreich getestete LISPs unverändert lassen. Neue Anforderungen separat in TEST-Versionen auf Sicherungskopien testen, anschließend ausdrückliche Freigabe und Aktualisierung der Master-Workflowübersicht sowie Dokumentation."
+        },
+        {
+          "topic": "Block-/Attributbasis",
+          "detail": "Kernattribute: POS, BEZEICHNUNG, STATIONSBEZEICHNUNG, JUSTNR, TYP, STUECKLISTE; ferner TP, BEZ.DEUTSCH und MENGE für Typenschilder. FP- und FP_-Blocknamen sind als Kompatibilitätsfall zu berücksichtigen, ohne Blöcke umzubenennen."
+        },
+        {
+          "topic": "Koordinaten",
+          "detail": "WKS/WCS nicht verschieben: Fenster-/Rahmenauswahl kann sonst falsch ausgewertet werden. Hallennullpunkt ist meist WKS-Ursprung und Maßbezugspunkt; der Maßbezugspunkt kann grundsätzlich frei gewählt werden."
+        },
+        {
+          "topic": "Performance",
+          "detail": "Massenkritische Funktionen nur bei realem Engpass gezielt optimieren. Erfolgreich getestete Optimierungen nicht vorsorglich umbauen."
+        }
+      ]
+    },
+    {
+      "heading": "3. Starter und Funktionsinventar",
+      "entries": [
+        {
+          "topic": "BOHRTABELLE",
+          "detail": "Starter V1.2, Menü 1 BEZFILTERALL V1.1; 2 BOHREXPORT V1.11; 3 BOHRTABELLENINSERT V1.1; 4 BOHRNUMADD V1.8; 5 BOHRNUMDEL V1.1; 6 STATIONSYNC V1.1; 7 POSGROESSE V1.1; 8 BOHRPOSITION; 9 POSMASK V0.4; 10 BOHRSUCHE. Einige Versionsangaben stammen aus unterschiedlich alten Bestätigungen, daher bei Masterabgleich prüfen."
+        },
+        {
+          "topic": "FPSTUECKLISTE",
+          "detail": "1 JUSTNUM; 2 JUSTSYNC; 3 JUSTEXPORT (später bestätigter Produktivstand V1.17); 4 JUSTSHOW (später bestätigter Produktivstand V1.4); 5 JUSTPOSITION; 6 JUSTGROESSE; 7 JUSTSET; 8 JUSTHIDE; 9 JUSTCLEAN. Starter V1.0 als Basis; Einzelversionen nur dort festgelegt, wo dokumentiert."
+        },
+        {
+          "topic": "FPVORLAGE",
+          "detail": "1 JEATTSYNC; 2 JETYPSYNC; 3 JESTLSYNC; 4 ATTRKOPIE; 5 BEZCHECK; 6 STLCHECK; 7 ATTSYNCMULTI. Der siebte Punkt wurde in der Befehlsübersicht V1.5 bestätigt."
+        },
+        {
+          "topic": "FPZEICHNUNG",
+          "detail": "1 FPLAYOUT; 2 FPLAYOUTCOPY; 3 PDFEXPORT. Einstellbefehle FPLAYOUTSET und PDFEXPORTSET."
+        },
+        {
+          "topic": "FPAUFBEREITEN",
+          "detail": "1 FPDETECT; 2 FPVK V1.2; 3 FPKONTUR V1.0; 4 FPFLAT V0.13, am 26.11.2026 als freigegeben und in FUPSTART hinterlegt bestätigt. FPVKSET V1.2 = Einstellen der Bandmaße."
+        },
+        {
+          "topic": "FPALT",
+          "detail": "Starter V0.5 STABIL/FREIGEGEBEN: 1 LGFILTER V1.0; 2 LGBLOCK V1.3; 3 POSITIONSNUMMERDEL V0.1; 4 JUSTALTSYNC V0.7 im zuletzt dokumentierten FPALT-Menü; 5 JUSTNUMALT V0.6. JUSTALTSYNC V0.9.1_TEST wurde separat erfolgreich getestet und FINAL/STABIL freigegeben, aber Integration in FPALT-Menüpunkt 4 war noch gesondert zu prüfen. Nicht gleichsetzen."
+        },
+        {
+          "topic": "Zusatzstarter",
+          "detail": "FUPSTART als zentraler manueller APPLOAD-Starter, optional einmalig in AutoCAD-Startgruppe; FUPCHECK als Funktions-/Dateiverfügbarkeitsprüfung. FUPSTART V1.6 ist als späterer bestätigter Stand erwähnt; genaue Dateiversion bei Wiederaufnahme gegen die produktive Ablage prüfen."
+        }
+      ]
+    },
+    {
+      "heading": "4. Bohrpunkte, Nummerierung und Export",
+      "entries": [
+        {
+          "topic": "BEZFILTERALL",
+          "detail": "V1.1 STABIL: komfortable Schnellauswahl nach BEZEICHNUNG oder STATIONSBEZEICHNUNG, 0=ALLE. Auswahlrahmen erfasst Punkte; passende Attribute können anschließend über AutoCAD-Eigenschaften gemeinsam geändert werden. Optional passende LINE-Objekte auf LG65_Mittellinien und LG65_Bandenden, wenn beide Endpunkte innerhalb 0,5 mm zu gefilterten Bohrpunkten liegen."
+        },
+        {
+          "topic": "STATIONSYNC",
+          "detail": "V1.1 STABIL: ausschließlich Filter STATIONSBEZEICHNUNG; optional zwei FP-GM-Beschriftungsblöcke aktualisieren. Keine Rekursion/kein ATTSYNC, nur erste FP-GM-Ebene."
+        },
+        {
+          "topic": "BOHRNUMADD",
+          "detail": "Nummeriert nur neue Punkte, vorhandene POS bleiben unberührt. Nummerierung typweise nach hinterlegten Eigenschaften; jede POS kommt im Plan nur einmal vor. Bei Verschiebung eines Punktes wird seine alte Identität nicht einfach wiederverwendet. Nummeriert die platzierte Kundenhallenansicht, nicht den Stationsübersichts-Setzkasten. V1.8 als später bestätigter stabiler Stand."
+        },
+        {
+          "topic": "Revisionen",
+          "detail": "Zentrale DWG-Historie FP_BOHRREV_HISTORY und FP_BOHRNUM_MAX. REV0 = Erstvergabe, weitere POS-Bereiche REV01, REV02 usw.; keine REV-Attribute an Bohrpunkten. Auch REV0 soll im Export/Tabellenstand ausdrücklich erscheinen. BOHREXPORT kann gespeicherte Historie verwenden oder neue Revision erfassen, ohne automatische Hochzählung."
+        },
+        {
+          "topic": "BOHREXPORT",
+          "detail": "V1.11 stabil bei über 7000 Bohrpunkten. CSV mit POS, BEZEICHNUNG, STATIONSBEZEICHNUNG, relativen WKS-X/Y/Z-Werten, GEHOERT_ZU und Sortierung. Maßbezugspunkt vor Export auswählen; in der Praxis meist Hallennullpunkt. Observer: Bohrpunktnummer in Ident, GEHOERT_ZU in Memo 2."
+        },
+        {
+          "topic": "BOHRTABELLENINSERT",
+          "detail": "V1.1: echte AutoCAD-Tabellen auf Grundlage der BOHREXPORT-Datenlogik, mehrere Tabellen pro A0-Seite; spezielle Kundenanforderungen ohne Observer/Tachymeter-Liste. BOHREXPORT zuerst laden, dann BOHRTABELLENINSERT (BEX-Hilfsfunktionen). Tabellen bei Änderung löschen und neu erzeugen, kein Updatebefehl."
+        },
+        {
+          "topic": "POSMASK",
+          "detail": "V0.4 STABIL: WIPEOUT-Masken auf FP_POS_MASK, inklusive TEMP_POS; nach Nummerierung/Größen-/Positionsbearbeitung vor Layout/PDF anwenden."
+        },
+        {
+          "topic": "Kunden-/Hallenprozess",
+          "detail": "Kundenfundamentpläne und Hallenaufstellpläne liegen in getrennten synchronisierten Fundamentplan-Unterordnern, jeweils mit Kunden-/Projektstruktur und Revisionsordnern (z. B. REV02). CSV wird in Observer-Excel bzw. bei Anreißplänen in Hallenvorlagen aus Teamcenter übertragen. Observer und PDF werden beim Kundenfundamentplan manuell als Datasets am Fundamentplan in Teamcenter hinterlegt; Anreißpläne liegen stattdessen auf Austauschlaufwerk. Ausgabe Bohrungsliste-GMXXXX_XX-300_REVXX. Die Hallen-Observerdatei enthält Einmesspunkte für das Tachymeter."
+        }
+      ]
+    },
+    {
+      "heading": "5. Justiereinrichtungen und Stückliste",
+      "entries": [
+        {
+          "topic": "JUSTNUM/JUSTSYNC",
+          "detail": "JUSTNR und TYP bilden die Zuordnung; JUSTNUM/JUSTSYNC/JUSTEXPORT als erste Gruppe für FP-/FP_-Kompatibilitätstest vorgesehen. Produktivlogik ohne Anlass nicht ändern."
+        },
+        {
+          "topic": "JUSTEXPORT",
+          "detail": "Sammelt JUSTNR/TYP/ANZAHL und Unterbaugruppen POSITION/MENGE/KARTUSCHEN 500ML/BEMERKUNG. Position 99 = Hilti-HIT-HY200A ml-Verbrauch, 103 = HIT-RE500-V3 ml-Verbrauch, jeweils Kartuschen zu 500 ml aufgerundet. 100 und 200 immer Menge 1 mit Z-Positionshinweis; 105 immer „3 je Konsole“ mit Hinweis auf drei Säcke pro Roboterkonsole und manueller Gesamtmengenbestimmung."
+        },
+        {
+          "topic": "Sondertypen",
+          "detail": "Typenschild_Justiertypen_ohne_Nummer für Befestigungen ohne POS; Mengenberechnung aus MENGE × STUECKLISTE und Zusammenführung mit normalen Positionen. Sonderlogik nicht durch Vereinfachung verlieren."
+        },
+        {
+          "topic": "JUSTSHOW",
+          "detail": "Positionierung von JUSTNR bei gedrehten Justiereinrichtungen und FP-/FP_-Blöcken über zweistufige Transformation getestet. V1.3_TEST war zunächst nicht final; später ist V1.4 als Produktivstand genannt. Bei Detailänderungen Quellstand prüfen."
+        },
+        {
+          "topic": "JUSTNUMALT",
+          "detail": "V0.6 STABIL: liest zeichnungsweit Typenschild_Justiertypen anhand BEZ.DEUTSCH und TP und schreibt TP auf JUSTNR passender TYP-Attribute ausgewählter FP-/FP_-Blöcke; mit JUSTSYNC getestet."
+        },
+        {
+          "topic": "JUSTALTSYNC",
+          "detail": "V0.9.1_TEST am 25.11.2026 erfolgreich getestet und ausdrücklich FINAL/STABIL; STKL_Positionen, POS-B und beide Typenschild-Blocktypen von Synchronisierung ausgeschlossen. FPALT-Integration weiterhin gesondert prüfen."
+        },
+        {
+          "topic": "Altplan-Nachkontrolle",
+          "detail": "Nach JUSTALTSYNC alle dynamischen Justiertypen prüfen; ggf. geänderte Typenschilder manuell aus aktueller FUP2.0-Vorlage kopieren. Justiertypen ohne POS (z. B. Schutzeinrichtungen) manuell durch aktuelle Typen ersetzen. Verpflichtend, nicht automatisiert."
+        }
+      ]
+    },
+    {
+      "heading": "6. Vorlagen, Layouts, Aufbereitung",
+      "entries": [
+        {
+          "topic": "JEATTSYNC",
+          "detail": "Gleiche JE anhand Blockname/EffectiveName: normales ATTSYNC und Masterwerte; JUSTNR niemals überschreiben. Direkte JE und erste Ebene in FP-GM*-Blockdefinitionen, keine Rekursion."
+        },
+        {
+          "topic": "JETYPSYNC/JESTLSYNC",
+          "detail": "JETYPSYNC überträgt BEZ.DEUTSCH von einem Master nur nach TYP eines Slaves. JESTLSYNC überträgt STUECKLISTE von einem Master an mehrere Slaves; andere Attribute bleiben unberührt."
+        },
+        {
+          "topic": "ATTRKOPIE/Checks",
+          "detail": "ATTRKOPIE übernimmt freie ATTDEFs in Zielblock mit Lage-/Rotationsumrechnung und optionalem JEATTSYNC. BEZCHECK prüft eindeutige BEZ.DEUTSCH/TYP-Zuordnung; STLCHECK meldet leere STUECKLISTE; beide lesen nur."
+        },
+        {
+          "topic": "FPLAYOUT/FPLAYOUTCOPY",
+          "detail": "FPLAYOUT übernimmt aus externer Master-DWG Layout1, FPLAYOUTCOPY nutzt lokales Layout1. Whitelist für Papierbereichsobjekte, keine Viewports/Mechanical-Proxies kopieren. Layout1, Layout2 usw. ohne Leerzeichen; GROB_SCALE individuell, GROB_SHEET_NO und GROB_SHEET_MAX beim Beenden setzen."
+        },
+        {
+          "topic": "PDFEXPORT",
+          "detail": "Über PDFEXPORTSET hinterlegte externe Seiteneinrichtung „Fundamentplan“; publiziert Papierlayouts als mehrseitige PDF mit DWG-Dateinamen, ohne Schreibzugriff auf DWG."
+        },
+        {
+          "topic": "FPVK/FPVKSET",
+          "detail": "V1.2 STABIL: universelle Bandmaße oder Grobverkettung. Kabelkanal: Nein 31,3/31,3 mm; Seite1 65/31,3; Seite2 31,3/65; beidseitig 65/65. Horizontal/vertikal; Seite1 W1 links/oben, Seite2 W2 rechts/unten. Sitzungseinstellungen bisher nicht dauerhaft in DWG."
+        },
+        {
+          "topic": "FPKONTUR",
+          "detail": "V1.0 STABIL: manuell gewählte Konturseiten, direkte/verschachtelte LINE, temporäre Hilfslinien, geschlossene LWPOLYLINE auf AM_4, BYLAYER, Uhrzeigersinn."
+        },
+        {
+          "topic": "FPFLAT",
+          "detail": "V0.13 am 26.11.2026 freigegeben; Einstellungen sollen übernommen werden und Kontur-Erzeugen nach erster Kontur erneut angeboten werden, bis Beenden gewählt wird. In FUPSTART hinterlegt; FUPCHECK funktionierte ohne Änderung. Ältere Entwicklungsnotizen V0.16 TEST zur Außenkontur sind historisch und nicht als neuere Freigabe zu interpretieren."
+        }
+      ]
+    },
+    {
+      "heading": "7. Offene Entwicklungen und Ideen",
+      "entries": [
+        {
+          "topic": "FPVIEW",
+          "detail": "Nicht Bestandteil des freigegebenen V1.0-Masters; gesondertes Kapitel GEPLANT. Mechanical-Viewport-/Skalierbereichsautomatisierung mit SDF/XData, Fehlzuordnungsbereinigung und Problemen bei AMVPORTAUTO. V0.11.2-Diagnose aus jüngstem Verlauf erwähnt; ohne bestätigte Freigabe nicht produktiv setzen."
+        },
+        {
+          "topic": "FP-/FP_-Kompatibilität",
+          "detail": "24 Prüfkandidaten über FPSTUECKLISTE, FPALT, FPVORLAGE, STATIONSYNC, FPDETECT, FPFLAT und Ladechecks. Filter, Wildcards, Name/EffectiveName, Verschachtelungen und Attribute prüfen. FP- allein, FP_ allein und gemischt testen; nur Erkennung erweitern, keine Fachlogik ändern. OFFEN/GEPLANT."
+        },
+        {
+          "topic": "FUNDAMENTPLANCHECK",
+          "detail": "GEPLANT / GANZ ZUM SCHLUSS, rein lesende Schlusskontrolle vor PDFEXPORT: Bohrpunkte/POS/Kollisionen, Stationen/Gewichte, Revisionen, Justiereinrichtungen, Layouts, Schriftköpfe, Viewports, Tabellen, Ausgaberegeln. POSCHECK nur Teilmodul."
+        },
+        {
+          "topic": "Stationsgewichte",
+          "detail": "SPÄTER: zentrale DWG-Verwaltung auf Basis STATIONSBEZEICHNUNG, kleine echte AutoCAD-Tabelle für wenige Stationen, CSV-/Excel-Export STATIONSNUMMER/GEWICHT für viele, Import, Summierung, spätere Prüfung durch FUNDAMENTPLANCHECK."
+        },
+        {
+          "topic": "Weitere Ideen",
+          "detail": "NXCLEAN vor FPFLAT zur Bereinigung doppelter NX-Linien/-Bögen; Bandstützen aus FPFLAT/FPDETECT abhängig von Bandbreite; optionale FP-GM-Blockumbenennung durch STATIONSYNC; Mörtelmenge für M8-Dübel und Aufschlagsprozentsatz/Stückzahlen in JUSTEXPORT-Excel; spätere FPLAYOUTSYNC-Whitelist."
+        },
+        {
+          "topic": "Verworfen",
+          "detail": "JEATTRALT, JEMASTERSYNC, BEZSYNC, BOHRSYNC, BOHRUPDATE, VORLAGENDEL nicht als offene To-dos oder produktive Funktionen führen."
+        }
+      ]
+    },
+    {
+      "heading": "8. Zentralablage, Installation und Dokumentation",
+      "entries": [
+        {
+          "topic": "Ablage",
+          "detail": "Zentrale synchronisierte Teamablage mit PRODUKTIV, ENTWICKLUNG/TEST, BACKUP/ALTE_VERSIONEN als geplantes/angestrebtes Versionskonzept. Keine fest codierten benutzerspezifischen Pfade; AutoCAD TRUSTEDPATHS/SECURELOAD ggf. mit IT klären."
+        },
+        {
+          "topic": "Benutzerpfad",
+          "detail": "Beispiel lokal: C:\\Users\\briegel\\OneDrive - GROBGroup\\GM_EA-KM-LY - General\\Fundamentplan. „briegel“ ist individuell; für Explorer ggf. %OneDriveCommercial%\\GM_EA-KM-LY - General\\Fundamentplan verwenden, sofern die Synchronisationsstruktur identisch ist."
+        },
+        {
+          "topic": "Installation",
+          "detail": "FUPSTART manuell per APPLOAD laden; bei Bedarf einmalig zur Startgruppe hinzufügen. FUPCHECK als separater Check. Bei Kollegen kann eine Sicherheitseinstellung nötig sein, nicht pauschal bei jedem."
+        },
+        {
+          "topic": "Leserechte",
+          "detail": "Kollegen erhalten nur Leserechte auf FUP2.0. Michael Briegel oder Teamleiter Benjamin Werth können Zugriffe einrichten. Handbuch per E-Mail mit SharePoint-/OneDrive-Link teilen; bevorzugt „Personen mit vorhandenem Zugriff“, „Kann anzeigen“, Link kopieren, keine zusätzliche Freigabe."
+        },
+        {
+          "topic": "Dokumentation",
+          "detail": "Befehlsübersicht PDF V1.5 zunächst bestätigt, 10 Seiten, Installation und Schnellübersicht, drei Spalten „Bezeichnung im Starter | Befehl | Wofür wird er verwendet?“. Nach Änderungen am 26.11.2026 sollte sie einschließlich FPFLAT V0.13 und neuer Versionsstände aktualisiert werden."
+        },
+        {
+          "topic": "Handbuch",
+          "detail": "Interne ausführliche Anleitung für wenige Kollegen einschließlich unerfahrener Neueinsteiger, soll ohne Michael nutzbar sein. Kapitel für Installation, vollständigen Ablauf, jeden Starter, Unterfunktionen, Beispiele, Fehlerbehebung, Revisionen, Altplanpflege, Versionen und getrennte geplante Funktionen. FPVIEW nur GEPLANT."
+        }
+      ]
+    },
+    {
+      "heading": "9. Statusabgleich und Wiederanlauf-Checkliste",
+      "entries": [
+        {
+          "topic": "Versionskonflikte",
+          "detail": "Vor weiterer Entwicklung tatsächliche produktive Dateiversionen mit FUPSTART, FUPCHECK, Master-Workflowliste und PDF-Befehlsübersicht abgleichen. Besonders JUSTALTSYNC V0.9.1 vs FPALT-Menü V0.7, FPFLAT V0.13 vs ältere Teststände, JUSTSHOW/JUSTEXPORT und Starter-Versionen."
+        },
+        {
+          "topic": "Masterformat",
+          "detail": "Vollständige AutoCAD-MTEXT-kopierbare Workflowübersicht in bestätigtem Stil mit 12 Abschnitten, ASCII-Trennlinien, Statusangaben, Revision, Altplanpflege, geplanten Ideen und Gesamtstatus; zuletzt 6 Starter und 38 Unterfunktionen dokumentiert. Bei Änderung fortlaufend aktualisieren."
+        },
+        {
+          "topic": "Testcheck",
+          "detail": "1. Sicherungskopie der DWG; 2. separate TEST-LISP; 3. Test mit realen Blöcken/Attributen und großer Zeichnung; 4. ausdrückliche Freigabe; 5. produktive Ablage/FUPSTART anpassen; 6. FUPCHECK prüfen; 7. Workflow, PDF und Handbuch aktualisieren."
+        },
+        {
+          "topic": "Quellengrenze",
+          "detail": "Diese Sicherung ist aus gespeicherten Projektfestlegungen erstellt; sie enthält keinen vollständigen AutoLISP-Quellcode, keine originalen DWGs und keine garantierte wortgetreue Kopie sämtlicher Chats. Für präzise Implementierung die tatsächlichen Dateien beiziehen."
+        }
+      ]
+    }
+  ]
+}
